@@ -1,3 +1,14 @@
+data "aws_availability_zones" "available" {
+  state = "available"
+}
+
+locals {
+  azs = slice(data.aws_availability_zones.available.names, 0, 2)
+
+  private_subnets = [for i, az in locals.azs : cidrsubnet(var.vpc_cidr, 8, i + 1)]
+  public_subnets  = [for i, az in locals.azs : cidrsubnet(var.vpc_cidr, 8, i + 10)]
+}
+
 module "vpc" {
   source = "terraform-aws-modules/vpc/aws"
 
@@ -5,9 +16,9 @@ module "vpc" {
 
   cidr = "10.0.0.0/16"
 
-  azs             = ["us-east-1a", "us-east-2c"]
-  private_subnets = ["10.0.1.0/24", "10.0.2.0/24"]
-  public_subnets  = ["10.0.10.0/24", "10.0.11.0/24"]
+  azs             = locals.azs
+  private_subnets = locals.private_subnets
+  public_subnets  = locals.public_subnets
 
   enable_nat_gateway = false
 
