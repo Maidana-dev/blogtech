@@ -9,3 +9,15 @@ variable "environment" {
   type = string
   default = "dev"
 }
+
+variable "cant_az" {
+  description = "Cantidad maxima de az que se quieran utilizar"
+  type = integer
+  default = 2
+}
+
+variable "cidr" {
+  description = "red en la que se situaran las subnets"
+  type = string 
+  default = "10.0.0.0/16"
+}
