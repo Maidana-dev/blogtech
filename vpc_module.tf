@@ -15,7 +15,7 @@ module "vpc" {
 
   name = "blogtech-vpc"
 
-  cidr = var.cidr
+  cidr = var.vpc_cidr
 
   azs              = local.azs
   private_subnets  = local.private_subnets
