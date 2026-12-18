@@ -21,3 +21,15 @@ variable "vpc_cidr" {
   type        = string
   default     = "10.0.0.0/16"
 }
+
+variable "db_port" {
+  description = "Este es el puerto por el que se intactuara con la base de datos"
+  type        = number
+  default     = 5432
+}
+
+variable "app_port" {
+  description = "Este es el puerto por el que se intactuara con la aplicación"
+  type        = number
+  default     = 80
+}
