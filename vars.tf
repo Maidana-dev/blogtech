@@ -16,7 +16,7 @@ variable "cant_az" {
   default     = 2
 }
 
-variable "cidr" {
+variable "vpc_cidr" {
   description = "red en la que se situaran las subnets"
   type        = string
   default     = "10.0.0.0/16"

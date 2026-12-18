@@ -5,9 +5,9 @@ data "aws_availability_zones" "available" {
 locals {
   azs = slice(data.aws_availability_zones.available.names, 0, var.cant_az)
 
-  private_subnets  = [for i, az in locals.azs : cidrsubnet(var.vpc_cidr, 8, i + 1)]
-  public_subnets   = [for i, az in locals.azs : cidrsubnet(var.vpc_cidr, 8, i + 10)]
-  database_subnets = [for i, az in locals.azs : cidrsubnet(var.vpc_cidr, 8, i + 20)]
+  private_subnets  = [for i, az in local.azs : cidrsubnet(var.vpc_cidr, 8, i + 1)]
+  public_subnets   = [for i, az in local.azs : cidrsubnet(var.vpc_cidr, 8, i + 10)]
+  database_subnets = [for i, az in local.azs : cidrsubnet(var.vpc_cidr, 8, i + 20)]
 }
 
 module "vpc" {
@@ -17,10 +17,10 @@ module "vpc" {
 
   cidr = var.cidr
 
-  azs              = locals.azs
-  private_subnets  = locals.private_subnets
-  public_subnets   = locals.public_subnets
-  database_subnets = locals.database_subnets
+  azs              = local.azs
+  private_subnets  = local.private_subnets
+  public_subnets   = local.public_subnets
+  database_subnets = local.database_subnets
 
   enable_nat_gateway = false
 
