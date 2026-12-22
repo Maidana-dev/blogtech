@@ -33,3 +33,9 @@ variable "app_port" {
   type        = number
   default     = 80
 }
+
+variable "multi_az_option" {
+  description = "Activa o desactiva la creacion de db en multiples az"
+  type        = bool
+  default     = false
+}
