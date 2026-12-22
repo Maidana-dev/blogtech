@@ -19,7 +19,7 @@ module "db" {
   master_user_password_rotate_immediately           = false
   master_user_password_rotation_schedule_expression = "rate(15 days)"
 
-  multi_az               = false
+  multi_az               = var.multi_az_option
 
   db_subnet_group_name   = module.vpc.database_subnet_group_name
   vpc_security_group_ids = [module.db_sg.id]
