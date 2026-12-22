@@ -39,3 +39,9 @@ variable "multi_az_option" {
   type        = bool
   default     = false
 }
+
+variable "backup_retention_period" {
+  description = "Contiene el tiempo de vida del backup"
+  type        = number
+  default     = 1
+}

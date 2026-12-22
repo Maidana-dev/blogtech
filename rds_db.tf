@@ -24,10 +24,11 @@ module "db" {
   db_subnet_group_name   = module.vpc.database_subnet_group_name
   vpc_security_group_ids = [module.db_sg.id]
 
-  maintenance_window              = "Mon:00:00-Mon:03:00"
-  backup_window                   = "03:00-06:00"
+  maintenance_window              = "Mon:03:00-Mon:06:00"
+  backup_window                   = "06:00-09:00"
   enabled_cloudwatch_logs_exports = ["postgresql", "upgrade"]
   create_cloudwatch_log_group     = true
+  backup_retention_period = var.backup_retention_period
 
   create_db_option_group = false
   # Enhanced Monitoring - see example for details on how to create the role
