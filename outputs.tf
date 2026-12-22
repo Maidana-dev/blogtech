@@ -1,9 +1,9 @@
 output "db_endopoint" {
   description = "Host de la base de datos para la app"
-  value       = aws_db_instance.rds_db.address
+  value       = module.db.db_instance_address
 }
 
 output "db_secret_arn" {
   description = "ARN del secret con usuario y contraseña de RDS"
-  value       = aws_db_instance.rds_db.master_user_secret[0].secret_arn
+  value       = module.db.db_instance_master_user_secret_arn
 }
