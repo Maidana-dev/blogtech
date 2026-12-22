@@ -41,7 +41,7 @@ module "app_sg" {
       from_port   = var.app_port
       to_port     = var.app_port
       ip_protocol = "tcp"
-      referenced_security_group_id = module.alb_sg.security_group_id
+      referenced_security_group_id = module.alb_sg.id
       description = "App port from ALB"
     }
   }
@@ -71,7 +71,7 @@ module "db_sg" {
       from_port   = var.db_port
       to_port     = var.db_port
       ip_protocol = "tcp"
-      referenced_security_group_id = module.app_sg.security_group_id
+      referenced_security_group_id = module.app_sg.id
       description = "HTTPS from internal"
     }
   }
